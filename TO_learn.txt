@@ -1,0 +1,10 @@
+TO LEARN:-
+1.customize/optional ivr
+2.cloud client whole networks understand
+3.installation of dialer
+4.installtion of pbx
+5.modification in shell script
+6.sip trunk configuration
+7.pri installation
+8.api integration testing
+9.virtual server

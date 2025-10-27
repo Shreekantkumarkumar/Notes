@@ -1,0 +1,76 @@
+Smart Dialer MySQL Permissions 
+-----------------------------------------------------------------------------------------------------------------
+GRANT ALL PRIVILEGES ON *.* TO 'root'@'localhost' IDENTIFIED BY 'Tgb5Uhb6Pl0Qa' WITH GRANT OPTION;
+GRANT ALL PRIVILEGES ON *.* TO 'root'@'127.0.0.1' IDENTIFIED BY 'Tgb5Uhb6Pl0Qa' WITH GRANT OPTION;
+GRANT ALL PRIVILEGES ON smart_main_v3.* TO 'smartdial'@'%' IDENTIFIED BY 'Swx1Dec2Ujm3N' WITH GRANT OPTION;
+GRANT ALL PRIVILEGES ON smart_asterisk_v3.* TO 'smartdial'@'%' IDENTIFIED BY 'Swx1Dec2Ujm3N' WITH GRANT OPTION;
+GRANT ALL PRIVILEGES ON smart_client_v3.* TO 'smartdial'@'%' IDENTIFIED BY 'Swx1Dec2Ujm3N' WITH GRANT OPTION;
+PRIVILEGES ON dnd_v3.* TO 'smartdial'@'%' IDENTIFIED BY 'Swx1Dec2Ujm3N' WITH GRANT OPTION;
+GRANT ALL PRIVILEGES ON *.* TO 'smartbackup'@'127.0.0.1' IDENTIFIED BY 'Swx1Dec2Ujm3N' WITH GRANT OPTION;
+use mysql;
+delete from user where Host='localhost.localdomain' and User='';
+delete from user where Host='localhost' and User='';
+FLUSH PRIVILEGES;
+
+
+GRANT ALL PRIVILEGES ON *.* TO 'shreekant'@'localhost' IDENTIFIED BY 'Swx1Dec2Ujm3N' WITH GRANT OPTION;
+GRANT ALL PRIVILEGES ON *.* TO 'shreekant'@'127.0.0.1' IDENTIFIED BY 'Swx1Dec2Ujm3N' WITH GRANT OPTION;
+use mysql;
+delete from user where Host='localhost.localdomain' and User='';
+delete from user where Host='localhost' and User='';
+FLUSH PRIVILEGES;
+
+###########################################################################################################
+
+------------------     Smart PBX Mysql Permissions ---------------------------------------
+
+GRANT ALL PRIVILEGES ON *.* TO 'root'@'localhost' IDENTIFIED BY 'Tgb5Uhb6Pl0Qa' WITH GRANT OPTION;
+GRANT ALL PRIVILEGES ON *.* TO 'root'@'127.0.0.1' IDENTIFIED BY 'Tgb5Uhb6Pl0Qa' WITH GRANT OPTION;
+GRANT ALL PRIVILEGES ON smart_main.* TO 'smartdial'@'%' IDENTIFIED BY 'Swx1Dec2Ujm3N' WITH GRANT OPTION;
+GRANT ALL PRIVILEGES ON smart_client.* TO 'smartdial'@'%' IDENTIFIED BY 'Swx1Dec2Ujm3N' WITH GRANT OPTION;
+GRANT ALL PRIVILEGES ON smart_asterisk.* TO 'smartdial'@'%' IDENTIFIED BY 'Swx1Dec2Ujm3N' WITH GRANT OPTION;
+GRANT ALL PRIVILEGES ON smart_block.* TO 'smartdial'@'%' IDENTIFIED BY 'Swx1Dec2Ujm3N' WITH GRANT OPTION;
+GRANT ALL PRIVILEGES ON dnd.* TO 'smartdial'@'%' IDENTIFIED BY 'Swx1Dec2Ujm3N' WITH GRANT OPTION;
+GRANT ALL PRIVILEGES ON *.* TO 'smartbackup'@'127.0.0.1' IDENTIFIED BY 'Swx1Dec2Ujm3N' WITH GRANT OPTION;
+use mysql;
+delete from user where Host='localhost.localdomain' and User='';
+delete from user where Host='localhost' and User='';
+FLUSH PRIVILEGES;
+
+=============================================================================================================================
+
+
+ dmidecode -t system | grep Serial
+ cat /sys/block/sda/queue/rotational  ( Harddisk check output 0 ssd  and output 1 hdd )
+ 
+ zcat smart_main_v3_5Dec2022.sql.gz  | mysql -pTgb5Uhb6Pl0Qa smart_main_v3
+ 
+ /dev/mapper/centos-home /home                   xfs     defaults        0 0
+
+A-Party Number :- 01171600800
+B-Party Number :- 02024224058
+Error :- Beeping (no any ivr play)
+Date & time of call :- 03/oct/2022
+
+Incoming Call
+A Party Number :-
+B Party Number :-
+Voice Issue :- Breaking/disconnect/Any sound
+Time Stamp :-
+
+Outgoing Call
+A Party Number :-
+B Party Number :-
+Voice Issue :- Breaking/disconnect/Any sound
+
+Tgb5Uhb6Pl0Qa
+
+for D in $(ls); do ls $D/*9953521822*; done
+
+MSG :- 
+The data purging activity is in under process, The final update will shared with you my tomorrow morning.
+
+set global max_connections = 500   ( database process lisit increase )
+
+
+

@@ -1,0 +1,43 @@
+centos server par alert kaise lagate  h  storage ko lekar
+
+
+sudo yum install mailx
+
+sudo nano /etc/mail.rc
+
+set smtp=smtp://smtp.gmail.com:587
+set smtp-auth=login
+set smtp-auth-user=your-email@gmail.com
+set smtp-auth-password=your-password
+set ssl-verify=ignore
+set nss-config-dir=/etc/pki/nssdb/
+
+
+
+
+#!/bin/bash
+
+# Threshold percentage
+THRESHOLD=80
+
+# Email settings
+TO_ADDRESS="recipient@example.com"
+FROM_ADDRESS="sender@example.com"
+SUBJECT="Disk Space Alert on $(hostname)"
+
+# Check disk usage and send alert if threshold is exceeded
+df -h | grep -vE '^Filesystem|tmpfs|cdrom' | awk '{ print $5 " " $1 }' | while read output; do
+  usep=$(echo $output | awk '{ print $1 }' | sed 's/%//g')
+  partition=$(echo $output | awk '{ print $2 }')
+  if [ $usep -ge $THRESHOLD ]; then
+    echo "Running out of space \"$partition ($usep%)\" on $(hostname) as on $(date)" | mailx -s "$SUBJECT" -r "$FROM_ADDRESS" "$TO_ADDRESS"
+  fi
+done
+
+
+
+
+chmod +x /path/to/your-script.sh
+
+crontab -e
+*/15 * * * * /path/to/your-script.sh

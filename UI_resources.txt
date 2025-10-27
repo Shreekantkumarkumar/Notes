@@ -1,0 +1,9 @@
+1.COOLERS:- for css color
+2.GOOGLE FONT:- font generator
+3.FONT AWESOME:- icon image
+4. Free icon & images 
+5. Lorem Picsum:- images for background 
+6. Flat_UI_colors
+7.Animation on text:- https://web.dev/patterns/animation/animated-letters?hl=en#js
+8. dev.mysql.com
+9. flagsapi === country_code_wise

@@ -1,0 +1,194 @@
+﻿                                          Dialer Installation Step to Step
+Step 1 :-  Copy dependency file from Another Server and Install dependency file for installation Server.
+Commands :-
+# chmod 777 dependenncy.sh
+# sh dependenncy.sh
+# service httpd restart
+# service mariadb restart
+==============================================================================================================================================================
+
+Step 2 :-  Copy Jdk-10.0.2_linux64_bin.rpm file from Another Server and install Jdk-10.0.2 file for installation server.
+Commands :-
+# yum install Jdk-10.0.2_linux64_bin.rpm
+==============================================================================================================================================================
+
+Step 3 :-  disabled the Selinux.
+Commands :- 
+# vi /etc/selinux/config
+# disabled  than Save  ;wq!
+==============================================================================================================================================================
+
+Step 4 :-  disabled  the firewalld.
+Commands :- 
+# cd /etc/firewalld
+# service firewalld stop                   ( Temporary Stop service )
+# systemctl disable --now firewalld        ( Permanent disable firewalld )
+==============================================================================================================================================================
+
+Step 5 :-  Some changes in my.cnf file.
+Commands :- 
+# vim /etc/my.cnf
+
+
+Step 6 :-  Some changes in php.ini file.
+Commands :- 
+# vim /etc/php.ini
+•	short_tag = ON
+•	memory_limit_size = 1024M
+•	upload_max_size = 512M
+•	post_max_size = 512M
+•	max_excation = 180
+
+Step 8 :-  Some changes in fstab file.
+# Crontab  -e                             (  Set the timing for restart and create in crontab  )
+
+Step 9 :- Reboot your Server
+
+Step 10 :- webagent and Smart move from another Server Path :- /var/www/html(required update http conf file)
+
+Step 11 :- Mysql permission has to be given and table has to be created.
+Permission Commands :- 
+# mysql
+# use mysql
+# Paste Some lines and save
+Create & Restore database Table Commands :-
+# mysql  -pTgb5Uhb6Pl0Qa  -e  “create  database  smart_main_v3”               ( -p  for  Password  )
+# mysql  -pTgb5Uhb6Pl0Qa  -e  “create  database  smart_asterisk_v3”
+# mysql  -pTgb5Uhb6Pl0Qa  -e  “create  database  smart_client_v3”
+# mysql  -pTgb5Uhb6Pl0Qa  -e  “dnd_v3”
+
+# mysql  -pTgb5Uhb6Pl0Qa  smart_main_v3  <  smart_main_v3.sql                 (  database  restore  )
+# zcat smart_main_v3_5Dec2022.sql.gz  | mysql -pTgb5Uhb6Pl0Qa smart_main_v3   ( Database restore )
+# mysqlshow  -pTgb5Uhb6Pl0Qa                                                  (  show all table in database  )
+
+
+
+Step 12 :-  Asterisk  install
+# cd /usr/src/
+# tar -xvzf asteriskninja7.tar.gz
+# cd asterisk-11.25.3/
+# ./contrib/scripts/install_prereq install
+# make clean; ./configure; make menuselect; make; make install; make samples; make config
+# ldconfig -vvvvvvvvvv
+# service asterisk restart
+# asterisk –rvvvvvvvvvv
+
+
+Install ffmpeg
+# wget https://raw.githubusercontent.com/q3aql/ffmpeg-install/master/ffmpeg-install
+# chmod a+x ffmpeg-install
+# ./ffmpeg-install --install release
+# ffmpeg -version
+
+Step 13 :-   Asterisk  Configuration 
+# cd   /etc/asterisk
+# vim  /res_config_mysql.conf                      (  Set database password and smartv3  )
+# vim  /cdr_mysql.conf                               (  Set database password and smartv3  )
+Core restart now
+
+Step 14 :-  Smart  folder changes
+# cd  /var/www/html/smart
+# chmod  -Rv  0777 asteriskconf  varasterisk
+
+Step 15 :-  Onboot start  for all service
+# systemctl enable  --now  asterisk
+# systemctl enable  --now  mariadb
+# systemctl enable  --now  httpd
+
+Please copy smartcs  smartvpn  file in init.d directory for another Server
+#yum install openvpn
+# chmod  +x  smartcs  smartvpn
+# systemctl  enable --now smartcs smartvpn
+# chkconfig smartcs on
+# chkconfig smartvpn on
+# chmod +x smartvpn.sh
+
+Onboot Start asterisk service :- Please copy asterisk.service file for another Server
+# cd /usr/lib/systemd/system/
+# demon reload asterisk.service
+# systemctl deamon-reload
+# chmod +x asterisk.service
+# chmod 0777 asterisk.service
+
+Commands
+Extend Partition :- First login root user and check it now one login for other user. Second remove /dev/mapper/centos-home entries in fstab.
+#  mount –a
+#  mount –l                                                                         (  show every mount entries  )
+#  who
+#  ps aux | grep SMARTdial07
+#  kill psid
+#  umount /dev/centos/home
+#  lvremove  /dev/mapper/centos-home
+#  lvextend -r -l +100%FREE /dev/mapper/centos-root
+#  mkdir SMARTdial07
+And paste the all file in SMARTdial07 User /home/SMARTdial07
+======================================================================================================================================================
+How to Install PRI card
+
+# tar -xvzf dahdi-linux-complete-2.10.2+2.10.2.tar.gz 
+# tar -xvzf libpri-1.4.14.tar.gz 
+
+# cd dahdi-linux-complete-2.10.2+2.10.2
+# make all
+# make install
+# make config
+
+# cd libpri-1.4.14
+# make 
+# make install
+
+PRI Card install karne ke baad Asterisk install karna hai......  
+
+======================================================================================================================================================
+
+Set date-time in linux
+
+how to change CESt to ist timing 
+
+# rm -rf /etc/localtime
+# ln -s /usr/share/zoneinfo/Asia/Kolkata /etc/localtime
+
+yeh command run krte hi server ki jo timeing hai vo IST me ho jayegi.
+
+                       
+Set time and date from the command line
+# date -s "2022-06-09 12:55:00"
+After that set the Hardware Clock to the current System Time
+# hwclock -w
+
+
+
+
+
+========================================================================================================================================================
+Server shutdown and reboot Logs commands
+
+ausearch -i -m system_boot,system_shutdown | tail -10
+last -x | head | tac
+grep power /var/log/messages
+========================================================================================================================================================
+PHP 8 Version Updated Commands
+yum install -y --enablerepo=remi-php80 php php-cli  
+========================================================================================================================================================
+
+#/dev/mapper/centos-home /home                   xfs     defaults        0 0
+===============================================================================
+
+
+sudo yum update -y
+yum install epel-release
+yum install -y openvpn easy-rsa
+
+
+Camera Password : 123456
+NVR Password : abcd@1234 Draw Pattern : L
+
+
+
+
+
+
+
+
+
+

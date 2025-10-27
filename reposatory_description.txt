@@ -1,0 +1,13 @@
+bin :- yeh sari file binary file hai like koi command chalate hai vo wahi se  chalti hai..
+dev :- hardware se  related file humhe dev me milgi
+Home :- home me apne docuemnt rakh sakte hai...jitne bhi local user bante hai vo wahi par hote hai.
+lib64 :- 64bit ka oprating system hai isliye lib64 dikha raha hai.
+mnt :- isko mount karne ke liye use kiya jata hai kisi lo  local hi  mount karna hai  mnt me karna hota hai..
+
+
+
+
+=======================
+Kisi bhi command ko use karne ka syntax 
+
+command  [ option ]" and then < argument >

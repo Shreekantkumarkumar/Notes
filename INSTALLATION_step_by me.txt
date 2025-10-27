@@ -1,0 +1,140 @@
+ for copy the net-tools from another server internally
+ # ssh -p 22 root@10.11.39.18
+ # yes  === give the permission for connection
+ # password
+ # ifconfig
+ # ssh-keygen -R 10.11.39.122  === generate ssh key for target server
+ # scp -r /home/shreekant root@10.11.39.122:/home/   ==== secure copy
+ # exit === exit and confirm 
+ # ifconfig
+
+ ================================================================================================================================================
+ NOTE(1)--> which file required then take from another server   
+ NOTE(2)--> for CentOS7 please update the directory named yum.repos.d in etc
+ Steps to Fix GPG Key Retrieval Error
+ NOTE(3)--> copy rpm-gpg directory in /etc/pki  from another server or,
+ # ls /etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-7  ==== check gpg key files
+ # sudo curl -o /etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-7 https://dl.fedoraproject.org/pub/epel/RPM-GPG-KEY-EPEL-7    === download gpg key files
+ # yum update  === udate the yum reposatory
+                                         
+=======================================================================================================================================================================
+                                                 STEP*1
+# service firewalld stop [to stop the firewall temperorily]
+# systemctl disable --now firewalld [to stop the firewall permanently]
+# vi /etc/selinux/config [to disable the selinux for edit 'i' replace enforcing/disabled after it ctrl+c to goto below and :wq]
+=======================================================================================================================================================================
+
+                                              STEP*2
+==>put the dependency file in the 'home' directory of server and follow the below command {without run dependency 'www' not appear in 'var'}
+# cd /home/
+# chmod +x dependency.sh  [its command to give chmod +x permission to dependency file]
+# sh dependency.sh [dependency used to work in proper way for some specific,software,tool,package like MARIADB,HTTP,HTML,JAVA AND PHP,if once get message'complete' ok]
+==>after that restart the httpd and mariadb services from below given commands
+# service httpd restart
+# service mariadb restart
+==>after that once for confirmation
+# service httpd status
+# service httpd status
+==>if active in green, then completed
+=======================================================================================================================================================================
+
+                                              STEP*3
+==>jdk-10.0.2_linux64_bin.rpm files put in the path of usr/src directory and then follow the given command
+# yum install jdk-10.0.2_linux64_bin.rpm
+=======================================================================================================================================================================
+
+                                               STEP*4
+==>add some lines in my.cnf, taking lines from another server from my.cnf file with the consult of scenior person
+# vim /etc/my.cnf  [to open the my.cnf file]
+=======================================================================================================================================================================
+                                                STEP*5
+==>modify/set the parameter in the file of 'php.ini'
+#vim/etc/php.ini
+memory_size = 1024
+upload_max_file = 100
+post_max_size = 1024
+short_tag = ON
+memory_limit = 1024M
+upload_max = 512M
+post_max_size = 512M
+maxexcation = 180
+==> after it once reboot the server 
+#init 6
+=======================================================================================================================================================================
+                                               STEP*6(DataBase)
+==>to create the database first of all create a directory 'mysql_backup' named in the 'home' directory and put them given below files
+smart_asterisk_v3.sql
+smart_main_v3.sql
+smart_client_v3.sql
+smart_default_v3.sql
+==>after that give the permission to mysql from copy paste mysql_permission.php(as required PBX/Dialer) file
+#mysql
+# use mysql 
+==>after it paste the some lines from taking another server(mysql_permission) and to give the http access(for open on web) put the 'essence.php' file from another server in the path of
+/var/www/html/ directory.
+
+==>Now creating DataBase by following command :-
+note:- these command used on terminal in the cd / root not in mysql files
+# mysql -pTgb5Uhb6Pl0Qa -e "create database smart_main_v3;" [-p for password]
+# mysql  -pTgb5Uhb6Pl0Qa  -e  "create  database  smart_asterisk_v3;"
+# mysql  -pTgb5Uhb6Pl0Qa  -e  "create  database  smart_client_v3;"
+# mysql  -pTgb5Uhb6Pl0Qa  -e  "create  database  dnd_v3;"
+mysql -pTgb5Uhb6Pl0Qa -e "CREATE DATABASE smart_block;"
+==>tables can be also created from gui(10.11.39.120/essence.php) 
+==>After created tables check by web logged in 10.11.39.120/essence.php these tables appered.
+
+==>Now restore data in created DataBases by using putted file in cd/home/mysql_backup follow given command:-
+#zcat smart_asterisk_v3_17Jan2024.gz  | mysql -pTgb5Uhb6Pl0Qa smart_asterisk_v3 
+#zcat smart_main_v3_17Jan2024.gz  | mysql -pTgb5Uhb6Pl0Qa smart_main_v3
+#zcat smart_client_v3_17Jan2024.gz  | mysql -pTgb5Uhb6Pl0Qa smart_client_v3
+-------------------------------------------------------------------------------------------------------------------------------------------------
+NOTE:- To install manually mariadb in our office server 
+#service mariadb stop
+#sudo yum remove -y mariadb mariadb-server mariadb-libs mariadb-common
+#sudo yum remove -y mariadb-server 
+#rpm -qa | grep mariadb 
+#sudo yum clean all 
+#sudo rm -rf /etc/my.cnf /etc/my.cnf.d/
+#sudo yum install -y mariadb-server-5.5.68 mariadb-5.5.68
+#sudo systemctl enable mariadb
+#sudo systemctl start mariadb
+#sudo systemctl status mariadb
+#mysql -v
+
+=======================================================================================================================================================================
+                                              STEP*7(asterisk)
+==>To install asterisk first of all put 'asteriskninja7.tar.gz' file from another server and after that install it by command 
+a) cd /usr/src/
+b) tar -xvzf asteriskninja7.tar.gz
+c) cd asterisk-11.25.3/
+d) ./contrib/scripts/install_prereq install
+e) make clean; ./configure; make menuselect; make; make install; make samples; make config
+f) ldconfig -vvvvvvvvvv
+g) service asterisk restart
+h) asterisk -rvvvvvvvvvv
+=======================================================================================================================================================================
+                                             STEP*8(ffmpeg for sound audio/video)
+==> To install ffmpeg fist of all put the ffmpeg file from another server in usr/bin
+#chmod +x ffmpeg
+#sudo yum install ffmpeg
+#ffmpeg -version
+=======================================================================================================================================================================
+                                             STEP*9(asterisk configuration)
+#cd /res_config_mysql.conf ========== (set database password)
+#vim  /cdr_mysql.conf ============== ( Set database password and smartv3 again same password use)
+#core restart now/ init 6 ========== to rstart all services once again together.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

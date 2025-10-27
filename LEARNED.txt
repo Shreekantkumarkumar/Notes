@@ -1,0 +1,57 @@
+                                                                           DIALER KNOWLEDGE
+=======================================================================================================================================================================
+ADMIN PANEL:-
+==============
+1.SYSTEM CONFIGURATION:- client directory, ACL rule, menu mapping, user mode permission, extension detail, user,black list, disposition,skill master.
+
+2.OPERATIONAL CONFIGURATION:- campaign, crm configuration, campaign queue, mapping, campaign transfer mapping, callback rschedule, user mapping to did, music on hold,import lead, assign lead, lead manager, crm data, agent free.
+
+3.TELEPHONY CONFIGURATION:- DID management, voice file show & download, holiday ivr.
+
+4.QUALITY:- recording search, transfer logs, conferrnece logs, ivr recording, tl recording, cf recording.
+
+5.ANALYTICS:- channel utilization, user session, user session graph, disposition report, disposition summary, disposition graph, cdr report, cdr summary, cdr count report, cdr graph, dialer disposition, queue details, queue summary, queue graph, crm report, offtime report, forwarding report, call transfer report, miscall report,
+
+6.ADDITIONAL:- customized cdr & report, DID alot details etc as required.
+=======================================================================================================================================================================
+AGENT PANEL:-
+1. EXE:- install, configure, setup, login, call test.
+
+2. X-LITE:- install, configure, setup, login, call test, codec setup.
+=======================================================================================================================================================================
+SERVER SIDE:-
+1.backup of all clients including pbx,dialer & cally if required making tar files.
+2.software installation and deployment.
+3.service tools installation as per requirement (like ffmpeg for sound, ssh).
+4.centos installation and configuration.
+5.database connection check & modify
+6.all essential services check and restart
+7.voip & port status check
+8.directory and files movement excluding parent directory
+9.kill
+10.fetch recording for any specific date, time or number
+11.auto backup configuration on the daily basis in mysql backup.
+12.crone job set
+13.file partitions
+=======================================================================================================================================================================
+EXTRA:-
+1.tunnel change
+2.vpn id create
+3.new client id create
+4.did adding and mapping(one to one)
+5.accessories model update in DB
+6.report fetch from DB
+7.gateway configuration & setup
+8.stucked user'id out from DB
+9.licence update
+10.qualify time increse of sip.
+11.local network check and after detected fluctuations inform provider
+12.gateway port network check and restart.
+13.increase/decrease incoming/outgoing sounds from fxs. 
+=======================================================================================================================================================================
+TO LEARN:-
+1.customize/optional ivr
+2.api integration
+3.modification in shell script
+4.sip trunk configuration
+5.

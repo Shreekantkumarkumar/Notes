@@ -1,0 +1,215 @@
+===================DEBIAN===================================================
+apt list --installed | grep python
+
+
+
+
+
+
+
+
+
+
+====================REDHAT=================================================
+
+# ifconfig ======== check server ip
+# hostnamectl  =======  detail overview about server
+# ip a  ======== to check ip and network configuration
+# init 0  ===== server shutdown
+# init 6 ====== server restart/reboot
+# uptime  ====== to check uptime
+# date -s "2024-10-29 23:55:50" its temperory not for permanent======= set date and times
+# last reboot === to check last time rebooted in details
+# cd    ======= change directly
+# cd -  ======= go to current pwd directly
+# cd ../.. ====== go to two previous derctory
+# cd shreekant\ kumar/  ====== directory name shreekant kumar (in case of directory contained with hyphen)
+# ls  ====== for list/show files/directory
+# ls -ltr ======= list the directory with udated date & time in reverse sortage
+# ls -lh ===== list files in human readable form 
+# vim main.cf  (after that to find text ) /pstfix   and press n  for next next, shift+g go to last line, p for bottom to top ======= to view any scripts of files (it's used for only insert or update script)
+# cat ====== only for to view/read script of files
+# cp main.cf main.cf_backup  ======= to make backup file of main.cf
+# cp test testing/  ===== copy test file in testing directory in same loactions
+# cp ../test .  ==== copy previou file in current directory 
+# df -h ======= hard disk check
+# free -h ========= ram check
+# free -h -s 3  ======== showing the memory status in every three seconds
+# free -h -c 5  ======== showing the memory status 5 times
+# top ========= server load and processor status (jo service sabse upar hogi wo jyada load le rhi h)
+# service --status-all  ======= to check all services status together
+# service asterisk status/restart/start/stop =======   asterisk activation for calling
+# service httpd status/restart/start/stop   ===========   web pannel activation
+# service firewalld status/restart/start/stop ======= firewall activation
+# service mariadb status/restart/start/stop  =======  database activation
+# service smartvpn status/restart/start/stop  =======  database activation
+# service network status/restart/start/stop ===== wireless access enabling
+# service smartcs status/restart/start/stop ===== control server status/restart/stop
+# nmtui ========= change server ip
+# tar -cvzf smart.tar.gz smart/ ================convert smart file into tar
+# tar -xvzf smart.tar.gz smart/===============convert tar smart file into untar smart
+# yum install net-tools ===============for lan/wan wireless access
+# mkdir ======== for create folder/directory
+# rm -r filename =======for remove files
+# mv oldfile.txt newfile.txt  ====  rename file names
+# cat /etc/centos-release ======== centos version check
+# sh smart.sh ============== cs restart
+# find / -name "filename" =============== to find out any files/paths/at anywhere exist that
+# find /var/log -name "*.log"  ======= listing all files with .log  extensions 
+# find /var/www/html/smart -name "cdr_report.txt"   ======  find text files in specific path
+# find /var/www/html/record/2024 -type f | wc -l
+# du -h --max-depth=1 /var/www/html | sort -hr ======== to find storage of directory and files in human radble form using path like var/www/html
+# du -sch * ====== list all directory with storage
+# du -sch shreekant ===== show storage of specific file name on that loactions(ex- /home/shreekant)
+# grep filename =========== to find specific text in the specific files
+# systemctl enable --now smartvpn   ======= permanent permission of services
+# for D in $(ls); do ls $D/*9439494141*; done  ====== fetch recording for any specific number
+# cp -r 20231006/MC-7666-23100612065953260002-9439494141-plvc.WAV /home/record/  ==== fetched recording copy in /home/record/ directory.
+# ssh -p 22 root@10.11.39.18
+# scp -r /home/shreekant root@10.11.39.122:/home/   ==== secure copy
+# chmod +x filename   ========= give permission to execute
+# chmod 777 filename  ========= give permissions to read, write, and execute
+# chmod -777 filename ========= remove permission
+# 
+# /hostname  ======== kisi bhi file ke script me ka specific word find karna(like 'hostname')
+# whereis ls  ======= Finds the path to files that exist on the system as executables, source code, or manual pages.
+# ps aux | grep java  =======  find java runnig services
+# kill 41112  === simple kill
+# killall -9 java  ===== force kill
+# ps aux | grep yum   =======  find yum running
+# tail -f /var/log/syslog  ==========  it is used to sse the last logs
+# sshpass -p 'speed@123' rsync -av -e  SMARTdial07@10.55.2.25:/var/www/html/record/2024/20240711* /var/www/html/recod/2024 === recording sync from 38.25 to 38.26 ye 38.26 par commnad chalana hoga!!!
+# ifdown enp6s0 ; ifup enp6s0  ============  port enable disable
+# rpm -qa | grep postfix    ======= to check any package availability
+# cp main.cf main.cf_backup ============ to make backup of files
+
+===============================================================================================================================================
+                                     [ASTERISK]
+                                    ============
+# asterisk -rvvvv ===== go at asterisk
+# sip show peers
+# sip show registry  ==== sip trunk register status
+# sip reload  === information about the number of SIP peers reloaded and any errors encountered.
+# cdr mysql status
+# pri show spans === details like span number, status, and signaling
+# core show channels ======== active now channels status
+# dahdi_tool ===== to check pri status
+# dahdi show status  ====== display information about the DAHDI hardware, including the PRI card if it is properly recognized
+# dahdi restart  ==== after change in vi /etc/dahdi/system.conf
+# dahdi show channels  ==== status of pri channels
+# tail -f /var/log/asterisk/full  === Look for messages indicating problems with the PRI card or call setup issues
+# lspci | grep -i pri === Look for entries related to telephony hardware(PRI CARD)
+# tcpdump -i ens256 -n -s 0 port 5060 -vvv -w /home/vodanewpcap1.pcap  ==== get pcap log which named vodanewpcap1.pcap in home directory
+# cd /var/log/asterisk  >>> ls >>> grep "6203889722" full  ====== kisi specific number ki logs full directory me all showing
+# channel request hangup all  >>> agar Rajendra place me cahnnel ka issue aaye to 39.12 par ye chalana h channels free ho jaayenge
+================================================================================================================================================
+                                       POSTFIX configuration
+# sudo yum i nstall postfix
+# sudo yum i nstall mailx
+# mkdir sasl /etc/postfix/
+# cd /etc/postfix/main.cf
+# relayhost = [smtp.gmail.com]:587
+# myhostname = localhost.localdomain
+##########################################
+#vim /etc/postfix/main.cf   ======= add line in this file below
+
+Location of sasl_passwd where i saved
+smtp_sasl_password_maps = hash:/etc/postfix/sasl/sasl_passwd
+
+Enables SASL authentication for postfix
+smtp_sasl_auth_enable = yes
+smtp_tls_security_level = encrypt
+
+Disallow methods that allow anonymous authentication
+smtp_sasl_security_options = noanonymous
+
+# touch sasl_passwd /etc/postfix/sasl
+[smtp.gmail.com]:587 skk050101@gmail.com:pdbyllqabzyczaoq
+# postmap sasl_passwd
+
+# service postfix restart
+# echo "testing mail by srk" | mail -s "POSTFIX TESTING" shreekant1027@gmail.com
+
+
+                                      
+=================================================================================================================================================
+                                IVR CONTEXT (server 39.4)
+# vi /etc/asterisk/extensions_carlcare.conf  ========== incoming optional ivr CONTEXT loactions
+
+
+
+
+                           
+============================================================================================================================
+                           DATA DELETE STEPS
+              10.11.38.223/essence.php ===== samrt_client_v3 >> select_cdr >> client_id >> actions   ====== to see the cdr
+              ON PUTTY
+              #cd /var/www/html/smart/san/
+              # ls
+              #php -f delete_data.php
+              #abcde12345
+              y
+              y
+              y
+              2122
+              2 === date wise
+              # 2022-07-05
+              # 2 ========= before and exact date
+
+=============================================================================================================================
+                                campaign to campaign crm copy sql command.
+
+insert into crm_config(campaign,fid,fcaption,req,mlen,ltype,search,dial,sms,mail,history,data_log,update_by_user,update_by_ip,client_id,ftypedesc,ftype,parentElement,isDisposition,dataset_id,dfid,is_masked)
+select 'Jis campaign me crm copy krna hai',fid,fcaption,req,mlen,ltype,search,dial,sms,mail,history,data_log,update_by_user,update_by_ip,client_id,ftypedesc,ftype,parentElement,isDisposition,dataset_id,dfid,is_masked
+FROM crm_config
+WHERE campaign = 'Main campaign jisse copy krna hai' and client_id=3537;
+==============================================================================================================================
+                             call_report
+1.agar call campaign me akar hangup hota hai to wo ABANDON CALL kaha jata hai
+2.agar call ivr me hi hangup ho jaye to use que call kaha jata hai
+===============================================================================================================================================
+                                         ISSUE & SOLUTION
+sip not register issue:- 1.check xlite and relogin  2.check load and kill java 
+
+
+
+================================================================================================================================================
+                                               WINDOWS
+# dir C:\*.sh /S /P /B ========== list all .sh extensions files with their locations
+# dir /s /b *important_command*  ====== important_command here is filename
+
+================================================================================================================================================
+                                         GIT & GITHUB
+CONFIGURATIONS:-
+# git --version ========= show git git version
+# git config --global user.name =========== show username
+# git config --global user.email =========== show registered email
+# git config --global user.name "shreekant" ==== set username
+# git config --global user.email "shreekant" ==== set email
+# git config --list =========== Shows all current configurations in git 
+
+REPOSITORY SETUP & FILE OPERATIONS:-
+# git init  ========== this cmd used to initialization of current directory/pwd
+# git clone https://github.com/Shreekantkumarkumar/User-Management-PHP-MYSQL-master == clone repo from github Remember that github should be login otherwise o/p will be error
+# cd admin/
+# ls
+# vim index.php
+# git status
+# git add index.php
+# git status
+# git commit -m "updated in index.php file your name as your good name"
+# git push
+================================================================================================================================================
+                                       LINUX-NETWORKING
+# ifconfig   =========   show ip address
+# nmtui  =========  assign ip 
+# nmcli device status  ======= port connection status show
+# ping google.com   =====  check global connectivity
+# yum install bind-utils -y  === install dns lookup 
+# nslookup google.com  ======  
+=================================================================================================================================================
+                                           MONITORING
+# htop ===== use this for process monitoring
+# iotop ===== use this for disk I/O monitoring
+# atop ==== advanced system monitoring
+

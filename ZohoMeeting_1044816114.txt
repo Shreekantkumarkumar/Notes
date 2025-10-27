@@ -1,0 +1,12 @@
+Rajasekaran R : /phonebridgeapi/v1/clicktocallandcallcontrol
+iccsaGENT : 60028883402
+Deepak : [2024-05-02 03:21 PM]
+URL: https://desk.zoho.in/phonebridgeapi/v1/clicktocallandcallcontrol
+Access Token: 1000.ae978589831450a41ebaf899d5e35686.ea03c34853ed526fa9af159f9c9ab0b6
+Parameters: {"clicktocallurl":"https:\/\/iccs-tncmhelpline.co.in\/dial-call","hungupurl":"https:\/\/iccs-tncmhelpline.co.in\/call-control?action=hangup&zohouserid=35665005078033598","muteurl":"https:\/\/iccs-tncmhelpline.co.in\/call-control?action=mute&zohouserid=35665005078033598","unmuteurl":"https:\/\/iccs-tncmhelpline.co.in\/call-control?action=unmute&zohouserid=35665005078033598","holdurl":"https:\/\/iccs-tncmhelpline.co.in\/call-control?action=hold&zohouserid=35665005078033598","unholdurl":"https:\/\/iccs-tncmhelpline.co.in\/call-control?action=unhold&zohouserid=35665005078033598","keypressurl":"https:\/\/iccs-tncmhelpline.co.in\/call-control?action=keypress&zohouserid=35665005078033598","clicktocallparam":"[{\"name\":\"zohouserid\",\"value\":\"35665005078033598\"}]","userid":"35665005078033598"}
+Response: {"code":"SUCCESS","message":"Smartdialfortnega Call control notifications has been enabled for the account","status":"success"}
+Rajasekaran R : 35665005078033598 -ats82833@iccs.in
+iccsaGENT : ats82583@iccs.in
+Rajasekaran R : 60028883402	true	35665005063862566	ats82583@iccs.in
+Deepak : 35665005063862566
+

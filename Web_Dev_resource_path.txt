@@ -1,0 +1,5 @@
+1.COOLERS:- for css color
+2.GOOGLE FONT:- font generator
+3.FONT AWESOME:- icon image
+4. Free icon & images 
+5. Lorem Picsum:- images for background 
